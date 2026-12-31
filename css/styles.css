@@ -1,0 +1,50 @@
+:root {
+  --bs-body-font-family: 'Roboto', sans-serif;
+  --bs-body-color: #646464;
+  --bs-body-bg: #fff;
+  --bs-secondary-color: #646464;
+  --bs-link-color: #ff5b00;
+  --bs-link-color-rgb: 255, 91, 0;
+  --bs-link-hover-color: #ff5b00;
+  --bs-link-hover-color-rgb: 255, 91, 0;
+  --header-height: 80px;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-offset, var(--header-height)) + 1rem); }
+#projects, #about, #contact { scroll-margin-top: calc(-1rem - 1px); }
+#projects, #contact { background-color: #fdfdfd; }
+.container { max-width: 1200px; }
+main .container { max-width: 1000px; }
+.intro-title { color: #ff0000; font-size: clamp(0.85rem, 4.3vw, 3rem); }
+.site-header { min-height: var(--header-height); border-bottom: 1px solid transparent; transition: background-color .2s ease, border-color .2s ease; }
+.brand-logo { width: 185px; max-width: 100%; height: auto; }
+.codeadam-logo { width: 155px; height: auto; }
+.navbar-nav .nav-link { letter-spacing: .075em; }
+.hero { height: 100vh; height: 100svh; }
+.hero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+a, .navbar-nav .nav-link { color: var(--bs-body-color); text-decoration: none; }
+a:hover, a:focus-visible, .navbar-nav .nav-link:hover, .navbar-nav .nav-link:focus-visible { color: var(--bs-body-color); text-decoration: underline; }
+main a, main a:hover, main a:focus-visible, main .table a { color: #ff5b00; }
+.project-link img { transition: opacity .2s ease; }
+.project-link:hover img { opacity: .86; }
+.gallery .carousel-control-prev, .gallery .carousel-control-next {
+  width: 48px; height: 48px; top: 50%; bottom: auto; transform: translateY(-50%);
+  background: #646464; opacity: .9;
+}
+.gallery .carousel-control-prev { left: 12px; }
+.gallery .carousel-control-next { right: 12px; }
+.gallery .carousel-indicators { position: static; margin: 20px 0 0; }
+.gallery .carousel-indicators [data-bs-target] {
+  width: 15px; height: 15px; background-color: #777; border: 0; margin: 0 5px;
+  opacity: .35; transition: opacity .2s;
+}
+.gallery .carousel-indicators .active { opacity: 1; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #ff5b00; outline-offset: 3px; }
+@media (max-width: 767.98px) {
+  :root { --header-height: 65px; }
+  .brand-logo { width: 155px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .project-link img, .site-header { transition: none; }
+}
