@@ -21,5 +21,5 @@ The example YouTube embed is CodeAdam's MAMP PHP tutorial (linked by CodeAdam in
 
 Before publishing:
 - Confirm the social URLs. Contact: support@brickmmo.com.
-- Newsletter registration stays on this website. Set newsletterApiUrl in js/main.js to the new BrickMMO List API endpoint when available. It must accept POST form data (email), allow CORS for the site origin, and return JSON with a success boolean. Until configured, no email is sent. Review server-side validation and prepared statements before public deployment.
+- Newsletter registration stays on this website and submits to https://list.brickmmo.com/api/add using POST form data (email). The API returns JSON with an error boolean and a message. Review server-side validation and prepared statements before public deployment.
 - Replace the placeholder descriptions, images, and videos with approved project content.

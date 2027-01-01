@@ -58,10 +58,8 @@ document.querySelectorAll('#site-nav .nav-link').forEach((link) => {
   });
 });
 
-// Set this to the new BrickMMO List API endpoint once it is available.
-// The API should accept POST email=<address>, allow CORS and return JSON:
-// { "success": true } or { "success": false, "message": "..." }.
-const newsletterApiUrl = '';
+// BrickMMO List API: POST form-encoded email; response contains error and message.
+const newsletterApiUrl = 'https://list.brickmmo.com/api/add';
 
 document.querySelectorAll('[data-newsletter]').forEach((form) => {
   const status = form.querySelector('[role="status"]');
@@ -71,11 +69,6 @@ document.querySelectorAll('[data-newsletter]').forEach((form) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
 
-    if (!newsletterApiUrl) {
-      status.textContent = 'Email registration is not connected yet.';
-      return;
-    }
-
     button.disabled = true;
     form.setAttribute('aria-busy', 'true');
     status.textContent = 'Registering…';
@@ -84,15 +77,18 @@ document.querySelectorAll('[data-newsletter]').forEach((form) => {
     try {
       const response = await fetch(newsletterApiUrl, {
         method: 'POST',
+        credentials: 'omit',
         body: new URLSearchParams(new FormData(form)),
         headers: { Accept: 'application/json' }
       });
       const result = await response.json();
-      if (!response.ok || result.success !== true) {
-        throw new Error(result.message || 'Unable to register. Please try again.');
+      if (!response.ok || result?.error !== false) {
+        throw new Error('Unable to register.');
       }
       form.reset();
-      status.textContent = 'Thank you! You have been registered.';
+      status.textContent = result.message === 'Email already exists.'
+        ? 'You are already registered.'
+        : 'Thank you! You have been registered.';
       status.classList.add('text-success');
     } catch (error) {
       status.textContent = 'Unable to register. Please try again later.';
